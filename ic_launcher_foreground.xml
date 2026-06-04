@@ -1,0 +1,45 @@
+package com.example
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModelProvider
+import com.example.data.AppDatabase
+import com.example.data.EnrollmentRepository
+import com.example.ui.EnrollmentViewModel
+import com.example.ui.EnrollmentViewModelFactory
+import com.example.ui.screens.AdmissionScreen
+import com.example.ui.theme.MyApplicationTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        // Initialize SQLite Room DB, Repository and Android ViewModel Flow
+        val database = AppDatabase.getDatabase(applicationContext)
+        val repository = EnrollmentRepository(database.enrollmentDao())
+        val viewModel = ViewModelProvider(
+            this,
+            EnrollmentViewModelFactory(application, repository)
+        )[EnrollmentViewModel::class.java]
+
+        setContent {
+            MyApplicationTheme {
+                Scaffold(
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    AdmissionScreen(
+                        viewModel = viewModel,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}

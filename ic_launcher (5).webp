@@ -1,0 +1,19 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Vibrant Palette - Light Mode colors
+val VibrantIndigoPrimary = Color(0xFF4F46E5) // Indigo-600
+val VibrantIndigoLight = Color(0xFF6366F1) // Indigo-500
+val ElegantSlateDark = Color(0xFF0F172A) // Slate-900
+val ModernSlateGray = Color(0xFF475569) // Slate-600
+val SoftLavenderBackground = Color(0xFFFAF9FF) // Soft Lavender tint
+val LightBorderGray = Color(0xFFE2E8F0) // Slate-200
+
+// Dark Mode colors (Aesthetic Midnight with Neon Indigo glow)
+val DarkMidnightBackground = Color(0xFF090A0F)
+val DarkMidnightSurface = Color(0xFF161922)
+val NeonIndigoAccent = Color(0xFF818CF8) // Indigo-400
+val NeonSkyAccent = Color(0xFF38BDF8)
+val DarkWarmWhiteText = Color(0xFFF1F5F9)
+
